@@ -741,10 +741,10 @@ export function NexaExperience() {
         })}
       </nav>
 
-      {/* Compact Translucent Icon Bottom Nav Bar */}
+      {/* Translucent Icon Bottom Nav Bar */}
       <nav
         aria-label="Quick section switcher"
-        className="fixed bottom-[calc(10px+env(safe-area-inset-bottom,0px))] left-1/2 z-25 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-0.5 sm:gap-1 rounded-xl border border-white/14 bg-white/5 p-1 backdrop-blur-md"
+        className="fixed bottom-[calc(12px+env(safe-area-inset-bottom,0px))] left-1/2 z-25 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-1 sm:gap-1.5 rounded-2xl border border-white/14 bg-white/7 p-1.5 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.35)]"
       >
         {SECTIONS.map((s) => {
           const Icon = s.icon;
@@ -757,13 +757,13 @@ export function NexaExperience() {
               aria-label={s.name}
               aria-current={isOn ? "page" : undefined}
               onClick={() => goToSection(s.id)}
-              className={`cursor-pointer inline-flex items-center gap-1.5 rounded-lg px-2 sm:px-2.5 py-1.5 text-[11px] font-semibold transition-all ${
+              className={`cursor-pointer inline-flex min-h-[38px] sm:min-h-[40px] items-center justify-center gap-2 rounded-xl px-2.5 sm:px-3.5 py-2 text-xs sm:text-[13px] font-semibold transition-all ${
                 isOn
                   ? "border border-white/25 bg-gradient-to-r from-[#2DE2C9]/28 via-[#F5B83D]/22 to-[#FF4D8D]/28 text-white shadow-[0_0_14px_rgba(45,226,201,0.2)]"
                   : "border border-transparent bg-transparent text-[#B4B1D6] hover:bg-white/8 hover:text-white"
               }`}
             >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <Icon className="h-[18px] w-[18px] shrink-0" />
               <span className="hidden md:inline">{s.name}</span>
             </button>
           );
