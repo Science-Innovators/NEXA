@@ -1,16 +1,196 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #080a1f;
-  --panel: rgba(255, 255, 255, 0.07);
-  --line: rgba(255, 255, 255, 0.16);
-  --text: #f3f1ff;
-  --dim: #b4b1d6;
-  --teal: #2de2c9;
-  --gold: #f5b83d;
-  --pink: #ff4d8d;
-  --violet: #7b5cff;
-  color-scheme: dark;
+  color-scheme: light dark;
+
+  --ink-light: #f4f6ff;
+  --ink-dark: #080a1f;
+  --surface-light: #ffffff;
+  --surface-dark: #0b0e28;
+  --panel-light: rgba(255, 255, 255, 0.76);
+  --panel-dark: rgba(255, 255, 255, 0.07);
+  --panel-strong-light: rgba(255, 255, 255, 0.92);
+  --panel-strong-dark: rgba(255, 255, 255, 0.12);
+  --line-light: rgba(24, 29, 72, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.16);
+  --text-light: #121536;
+  --text-dark: #f3f1ff;
+  --dim-light: #494e7a;
+  --dim-dark: #b4b1d6;
+  --lead-strong-light: #242958;
+  --lead-strong-dark: #dad7f4;
+
+  --teal-light: #0d9488;
+  --teal-dark: #2de2c9;
+  --gold-light: #c27803;
+  --gold-dark: #f5b83d;
+  --pink-light: #db2777;
+  --pink-dark: #ff4d8d;
+  --violet-light: #6d28d9;
+  --violet-dark: #7b5cff;
+
+  --planet-bg-light: rgba(255, 255, 255, 0.86);
+  --planet-bg-dark: rgba(8, 10, 31, 0.82);
+  --backdrop-light: rgba(226, 232, 248, 0.72);
+  --backdrop-dark: rgba(5, 6, 22, 0.78);
+  --scroll-thumb-light: rgba(24, 29, 72, 0.24);
+  --scroll-thumb-dark: rgba(255, 255, 255, 0.2);
+
+  --ink: var(--ink-light);
+  --surface: var(--surface-light);
+  --panel: var(--panel-light);
+  --panel-strong: var(--panel-strong-light);
+  --line: var(--line-light);
+  --text: var(--text-light);
+  --dim: var(--dim-light);
+  --lead-strong: var(--lead-strong-light);
+  --teal: var(--teal-light);
+  --gold: var(--gold-light);
+  --pink: var(--pink-light);
+  --violet: var(--violet-light);
+  --planet-bg: var(--planet-bg-light);
+  --dialog-backdrop: var(--backdrop-light);
+  --scroll-thumb: var(--scroll-thumb-light);
+  --blob-opacity: 0.22;
+  --btn-text: #121536;
+  --btn-border: rgba(24, 29, 72, 0.22);
+  --btn-bg: linear-gradient(
+    115deg,
+    rgba(13, 148, 136, 0.18) 0%,
+    rgba(217, 119, 6, 0.18) 48%,
+    rgba(219, 39, 119, 0.16) 85%,
+    rgba(109, 40, 217, 0.2) 100%
+  );
+  --btn-bg-hover: linear-gradient(
+    115deg,
+    rgba(13, 148, 136, 0.28) 0%,
+    rgba(217, 119, 6, 0.26) 48%,
+    rgba(219, 39, 119, 0.24) 85%,
+    rgba(109, 40, 217, 0.28) 100%
+  );
+  --btn-shadow: 0 8px 24px rgba(109, 40, 217, 0.14),
+    0 4px 16px rgba(13, 148, 136, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --nav-shadow: 0 8px 28px rgba(18, 21, 54, 0.12);
+  --card-shadow: 0 14px 30px rgba(18, 21, 54, 0.14);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]),
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]),
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --ink: var(--ink-dark);
+    --surface: var(--surface-dark);
+    --panel: var(--panel-dark);
+    --panel-strong: var(--panel-strong-dark);
+    --line: var(--line-dark);
+    --text: var(--text-dark);
+    --dim: var(--dim-dark);
+    --lead-strong: var(--lead-strong-dark);
+    --teal: var(--teal-dark);
+    --gold: var(--gold-dark);
+    --pink: var(--pink-dark);
+    --violet: var(--violet-dark);
+    --planet-bg: var(--planet-bg-dark);
+    --dialog-backdrop: var(--backdrop-dark);
+    --scroll-thumb: var(--scroll-thumb-dark);
+    --blob-opacity: 0.5;
+    --btn-text: #f3f1ff;
+    --btn-border: rgba(255, 255, 255, 0.28);
+    --btn-bg: linear-gradient(
+      115deg,
+      rgba(45, 226, 201, 0.22) 0%,
+      rgba(245, 184, 61, 0.2) 48%,
+      rgba(255, 77, 141, 0.22) 85%,
+      rgba(123, 92, 255, 0.26) 100%
+    );
+    --btn-bg-hover: linear-gradient(
+      115deg,
+      rgba(45, 226, 201, 0.34) 0%,
+      rgba(245, 184, 61, 0.3) 48%,
+      rgba(255, 77, 141, 0.34) 85%,
+      rgba(123, 92, 255, 0.38) 100%
+    );
+    --btn-shadow: 0 8px 28px rgba(45, 226, 201, 0.2),
+      0 4px 22px rgba(255, 77, 141, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --card-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --panel: light-dark(var(--panel-light), var(--panel-dark));
+    --panel-strong: light-dark(var(--panel-strong-light), var(--panel-strong-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --dim: light-dark(var(--dim-light), var(--dim-dark));
+    --lead-strong: light-dark(var(--lead-strong-light), var(--lead-strong-dark));
+    --teal: light-dark(var(--teal-light), var(--teal-dark));
+    --gold: light-dark(var(--gold-light), var(--gold-dark));
+    --pink: light-dark(var(--pink-light), var(--pink-dark));
+    --violet: light-dark(var(--violet-light), var(--violet-dark));
+    --planet-bg: light-dark(var(--planet-bg-light), var(--planet-bg-dark));
+    --dialog-backdrop: light-dark(var(--backdrop-light), var(--backdrop-dark));
+    --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+    --btn-text: light-dark(#121536, #f3f1ff);
+    --btn-border: light-dark(rgba(24, 29, 72, 0.22), rgba(255, 255, 255, 0.28));
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root[data-theme="light"] {
+  --blob-opacity: 0.22;
+  --btn-bg: linear-gradient(
+    115deg,
+    rgba(13, 148, 136, 0.18) 0%,
+    rgba(217, 119, 6, 0.18) 48%,
+    rgba(219, 39, 119, 0.16) 85%,
+    rgba(109, 40, 217, 0.2) 100%
+  );
+  --btn-bg-hover: linear-gradient(
+    115deg,
+    rgba(13, 148, 136, 0.28) 0%,
+    rgba(217, 119, 6, 0.26) 48%,
+    rgba(219, 39, 119, 0.24) 85%,
+    rgba(109, 40, 217, 0.28) 100%
+  );
+  --btn-shadow: 0 8px 24px rgba(109, 40, 217, 0.14),
+    0 4px 16px rgba(13, 148, 136, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --nav-shadow: 0 8px 28px rgba(18, 21, 54, 0.12);
+  --card-shadow: 0 14px 30px rgba(18, 21, 54, 0.14);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root[data-theme="dark"] {
+  --blob-opacity: 0.5;
+  --btn-bg: linear-gradient(
+    115deg,
+    rgba(45, 226, 201, 0.22) 0%,
+    rgba(245, 184, 61, 0.2) 48%,
+    rgba(255, 77, 141, 0.22) 85%,
+    rgba(123, 92, 255, 0.26) 100%
+  );
+  --btn-bg-hover: linear-gradient(
+    115deg,
+    rgba(45, 226, 201, 0.34) 0%,
+    rgba(245, 184, 61, 0.3) 48%,
+    rgba(255, 77, 141, 0.34) 85%,
+    rgba(123, 92, 255, 0.38) 100%
+  );
+  --btn-shadow: 0 8px 28px rgba(45, 226, 201, 0.2),
+    0 4px 22px rgba(255, 77, 141, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --card-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -30,6 +210,7 @@ body {
   overflow: hidden;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
 
 :focus-visible {
@@ -51,8 +232,9 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(72px);
-  opacity: 0.5;
+  opacity: var(--blob-opacity);
   animation: nexa-drift 18s ease-in-out infinite alternate;
+  transition: opacity 0.35s ease;
 }
 
 .nexa-blob-1 {
@@ -154,7 +336,7 @@ body {
 .nexa-home-lead {
   max-width: 44ch;
   font-size: clamp(1.08rem, 2.4vw, 1.38rem);
-  color: #dad7f4;
+  color: var(--lead-strong);
 }
 
 /* Glass & Buttons */
@@ -166,45 +348,40 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
+.nexa-nav-pill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--nav-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nexa-dialog {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
 .nexa-btn {
   position: relative;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border: 1.5px solid var(--btn-border);
   border-radius: 14px;
   padding: 0.92rem 1.85rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   cursor: pointer;
-  background: linear-gradient(
-    115deg,
-    rgba(45, 226, 201, 0.22) 0%,
-    rgba(245, 184, 61, 0.2) 48%,
-    rgba(255, 77, 141, 0.22) 85%,
-    rgba(123, 92, 255, 0.26) 100%
-  );
+  background: var(--btn-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  color: #f3f1ff;
-  box-shadow:
-    0 8px 28px rgba(45, 226, 201, 0.2),
-    0 4px 22px rgba(255, 77, 141, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  color: var(--btn-text);
+  box-shadow: var(--btn-shadow);
   transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
 }
 
 .nexa-btn:hover {
   transform: translateY(-2px) scale(1.03);
-  border-color: rgba(245, 184, 61, 0.65);
-  background: linear-gradient(
-    115deg,
-    rgba(45, 226, 201, 0.34) 0%,
-    rgba(245, 184, 61, 0.3) 48%,
-    rgba(255, 77, 141, 0.34) 85%,
-    rgba(123, 92, 255, 0.38) 100%
-  );
-  box-shadow:
-    0 12px 36px rgba(45, 226, 201, 0.35),
-    0 6px 30px rgba(255, 77, 141, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  border-color: var(--gold);
+  background: var(--btn-bg-hover);
 }
 
 .nexa-btn:active {
@@ -228,11 +405,11 @@ body {
   padding: 0.85rem 1.5rem;
   font-weight: 600;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--panel);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--line);
   box-shadow: none;
   transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
 }
@@ -240,7 +417,7 @@ body {
 .nexa-btn-ghost:hover {
   transform: translateY(-1px);
   border-color: var(--teal);
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--panel-strong);
 }
 
 /* Reveal stagger when section is active */
@@ -273,7 +450,7 @@ body {
   width: min(68vw, 350px, 41dvh);
   aspect-ratio: 1;
   position: relative;
-  filter: drop-shadow(0 0 44px rgba(45, 226, 201, 0.58));
+  filter: drop-shadow(0 0 36px rgba(45, 226, 201, 0.45));
   animation: nexa-float 6s ease-in-out infinite;
   transition: filter 0.35s ease;
 }
@@ -283,7 +460,7 @@ body {
 }
 
 .nexa-face:hover {
-  filter: drop-shadow(0 0 60px rgba(255, 77, 141, 0.58));
+  filter: drop-shadow(0 0 52px rgba(255, 77, 141, 0.48));
 }
 
 .nexa-face svg {
@@ -368,7 +545,7 @@ body {
   border-radius: 50%;
   border: 0;
   cursor: pointer;
-  background: linear-gradient(135deg, var(--pink), var(--violet));
+  background: linear-gradient(135deg, #ff4d8d, #7b5cff);
   position: relative;
   display: grid;
   place-items: center;
@@ -416,7 +593,7 @@ body {
   gap: 4px;
   height: 26px;
   align-items: center;
-  opacity: 0.25;
+  opacity: 0.35;
   transition: opacity 0.3s;
 }
 
@@ -475,7 +652,7 @@ body {
 .nexa-book-card:focus-visible {
   transform: translateY(-6px);
   border-color: var(--gold);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--card-shadow);
 }
 
 @keyframes nexa-kenburns {
@@ -513,8 +690,13 @@ body {
   font-family: var(--font-display);
   font-size: clamp(0.8rem, 2vw, 1rem);
   font-weight: 700;
-  background: radial-gradient(circle, var(--violet), transparent 72%);
-  border: 1px solid rgba(123, 92, 255, 0.45);
+  color: var(--text);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--violet) 38%, transparent),
+    transparent 72%
+  );
+  border: 1px solid color-mix(in srgb, var(--violet) 45%, transparent);
   animation: nexa-core-pulse 3s infinite;
 }
 
@@ -538,7 +720,7 @@ body {
   font-size: clamp(0.65rem, 1.6vw, 0.78rem);
   font-weight: 600;
   border: 1px solid var(--line);
-  background: rgba(8, 10, 31, 0.82);
+  background: var(--planet-bg);
   color: var(--text);
   cursor: pointer;
   animation: nexa-orb 36s linear infinite;
@@ -549,7 +731,7 @@ body {
 .nexa-planet:hover,
 .nexa-planet:focus-visible {
   border-color: var(--gold);
-  background: rgba(245, 184, 61, 0.22);
+  background: color-mix(in srgb, var(--gold) 22%, var(--planet-bg));
 }
 
 @keyframes nexa-orb {
@@ -622,7 +804,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(5, 6, 22, 0.78);
+  background: var(--dialog-backdrop);
   backdrop-filter: blur(10px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -632,18 +814,21 @@ dialog::backdrop {
 .nexa-scroll {
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--scroll-thumb) transparent;
 }
 
-.nexa-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-.nexa-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.nexa-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 9999px;
+@supports not (scrollbar-color: auto) {
+  .nexa-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .nexa-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .nexa-scroll::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 9999px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -663,7 +848,7 @@ dialog::backdrop {
     font-size: clamp(1.35rem, 5.2vw, 2rem);
   }
   .nexa-lead {
-    font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+    font-size: clamp(0.88rem, 3.1vw, 1.05rem);
   }
   .nexa-mic {
     width: 50px;

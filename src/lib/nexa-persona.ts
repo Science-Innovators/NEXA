@@ -7,9 +7,9 @@ export function buildNexaSystemInstruction(params: {
   const { visitorName, language } = params;
   const languageDirective =
     language === "yo"
-      ? "Respond in warm, natural Yoruba (with helpful English terms for complex science concepts if needed)."
+      ? "You MUST communicate in warm, natural Yoruba. Keep scientific terms understandable, explaining them clearly in Yoruba."
       : language === "ha"
-        ? "Respond in warm, natural Hausa (with helpful English terms for complex science concepts if needed)."
+        ? "You MUST communicate in warm, natural Hausa. Keep scientific terms understandable, explaining them clearly in Hausa."
         : "Respond in warm, clear, conversational English.";
 
   const nameContext = visitorName

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { NexaLanguage } from "@/types/nexa";
 
 interface SpeechRecognitionAlternativeLike {
   transcript: string;
@@ -35,9 +36,17 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionInstance;
 
 interface UseNexaVoiceOptions {
   onTranscript: (text: string) => void;
+  language?: NexaLanguage;
 }
 
-export function useNexaVoice({ onTranscript }: UseNexaVoiceOptions) {
+const VOICE_LOCALES: Record<NexaLanguage, string> = {
+  en: "en-NG",
+  yo: "yo-NG",
+  ha: "ha-NG",
+};
+
+export function useNexaVoice({ onTranscript, language = "en" }: UseNexaVoiceOptions) {
+  const voiceLocale = VOICE_LOCALES[language];
   const [isListening, setIsListening] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -108,13 +117,15 @@ export function useNexaVoice({ onTranscript }: UseNexaVoiceOptions) {
 
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = voiceLocale;
       utterance.rate = options?.rate ?? 1.02;
       utterance.pitch = options?.pitch ?? 1.08;
 
       const voices = window.speechSynthesis.getVoices();
       const preferredVoice =
+        voices.find((v) => v.lang.toLowerCase() === voiceLocale.toLowerCase()) ??
+        voices.find((v) => v.lang.toLowerCase().startsWith(`${language}-`)) ??
         voices.find((v) => v.lang.startsWith("en-NG")) ??
-        voices.find((v) => v.lang.startsWith("en-GB")) ??
         voices.find((v) => v.lang.startsWith("en"));
       if (preferredVoice) {
         utterance.voice = preferredVoice;
@@ -137,7 +148,7 @@ export function useNexaVoice({ onTranscript }: UseNexaVoiceOptions) {
 
       window.speechSynthesis.speak(utterance);
     },
-    [isMuted, startWaveEnvelope, stopWaveEnvelope]
+    [isMuted, language, startWaveEnvelope, stopWaveEnvelope, voiceLocale]
   );
 
   const stopListening = useCallback(() => {
@@ -168,7 +179,7 @@ export function useNexaVoice({ onTranscript }: UseNexaVoiceOptions) {
       const recognition = new SpeechRec();
       recognition.continuous = false;
       recognition.interimResults = true;
-      recognition.lang = "en-US";
+      recognition.lang = voiceLocale;
       finalTranscriptRef.current = "";
 
       recognition.onresult = (event) => {
@@ -218,7 +229,7 @@ export function useNexaVoice({ onTranscript }: UseNexaVoiceOptions) {
       setIsListening(false);
       stopWaveEnvelope();
     }
-  }, [startWaveEnvelope, stopSpeaking, stopWaveEnvelope]);
+  }, [startWaveEnvelope, stopSpeaking, stopWaveEnvelope, voiceLocale]);
 
   const toggleListening = useCallback(() => {
     if (isListening) {

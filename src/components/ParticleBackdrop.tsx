@@ -15,6 +15,18 @@ interface Particle {
   depth: number;
 }
 
+function getResolvedTheme(): "light" | "dark" {
+  if (typeof document === "undefined") return "dark";
+  const meta = document
+    .querySelector('meta[name="color-scheme"]')
+    ?.getAttribute("content");
+  if (meta === "light") return "light";
+  if (meta === "dark") return "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
 export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -33,6 +45,7 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
     let dpr = 1;
     let particles: Particle[] = [];
     let rafId = 0;
+    let isDark = getResolvedTheme() === "dark";
     const pointer = { x: -9999, y: -9999, active: false };
 
     const resize = () => {
@@ -72,7 +85,6 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
 
       const maxDist = W < 700 ? 115 : 140;
 
-      // Update positions
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
         if (!reducedMotion) {
@@ -81,7 +93,6 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
         }
       }
 
-      // Draw crisp geometric constellation connections
       cx.lineWidth = 1;
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
@@ -91,8 +102,13 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < maxDist) {
             const strength = 1 - d / maxDist;
-            const alpha = Math.min(0.65, 0.44 * strength * ((a.depth + b.depth) * 0.55));
-            cx.strokeStyle = `rgba(45, 226, 201, ${alpha})`;
+            const alpha = Math.min(
+              0.65,
+              (isDark ? 0.44 : 0.28) * strength * ((a.depth + b.depth) * 0.55)
+            );
+            cx.strokeStyle = isDark
+              ? `rgba(45, 226, 201, ${alpha})`
+              : `rgba(13, 148, 136, ${alpha})`;
             cx.beginPath();
             cx.moveTo(a.x, a.y);
             cx.lineTo(b.x, b.y);
@@ -100,12 +116,13 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
           }
         }
 
-        // Subtle interactive constellation lines toward cursor/finger
         if (pointer.active) {
           const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
           if (pd < maxDist * 1.15) {
-            const alpha = 0.48 * (1 - pd / (maxDist * 1.15));
-            cx.strokeStyle = `rgba(245, 184, 61, ${alpha})`;
+            const alpha = (isDark ? 0.48 : 0.36) * (1 - pd / (maxDist * 1.15));
+            cx.strokeStyle = isDark
+              ? `rgba(245, 184, 61, ${alpha})`
+              : `rgba(194, 120, 3, ${alpha})`;
             cx.beginPath();
             cx.moveTo(a.x, a.y);
             cx.lineTo(pointer.x, pointer.y);
@@ -114,15 +131,18 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
         }
       }
 
-      // Draw glowing star nodes on top of lines
       for (let i = 0; i < particles.length; i += 1) {
         const a = particles[i];
-        cx.fillStyle = `rgba(45, 226, 201, ${0.18 * a.depth})`;
+        cx.fillStyle = isDark
+          ? `rgba(45, 226, 201, ${0.18 * a.depth})`
+          : `rgba(109, 40, 217, ${0.14 * a.depth})`;
         cx.beginPath();
         cx.arc(a.x, a.y, a.r * 2.4, 0, Math.PI * 2);
         cx.fill();
 
-        cx.fillStyle = `rgba(243, 241, 255, ${0.7 + 0.25 * a.depth})`;
+        cx.fillStyle = isDark
+          ? `rgba(243, 241, 255, ${0.7 + 0.25 * a.depth})`
+          : `rgba(18, 21, 54, ${0.42 + 0.24 * a.depth})`;
         cx.beginPath();
         cx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         cx.fill();
@@ -132,6 +152,22 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
         rafId = requestAnimationFrame(drawFrame);
       }
     };
+
+    const refreshTheme = () => {
+      isDark = getResolvedTheme() === "dark";
+      if (reducedMotion) drawFrame();
+    };
+
+    const metaEl = document.querySelector('meta[name="color-scheme"]');
+    const observer = metaEl
+      ? new MutationObserver(refreshTheme)
+      : null;
+    if (metaEl && observer) {
+      observer.observe(metaEl, { attributes: true, attributeFilter: ["content"] });
+    }
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", refreshTheme);
+    window.addEventListener("nexa-theme-change", refreshTheme);
 
     resize();
     drawFrame();
@@ -143,6 +179,9 @@ export function ParticleBackdrop({ hue }: ParticleBackdropProps) {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("nexa-theme-change", refreshTheme);
+      mq.removeEventListener("change", refreshTheme);
+      observer?.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, []);

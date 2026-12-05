@@ -16,11 +16,13 @@ export async function POST(req: Request) {
     );
   }
 
+  const model = process.env.GEMINI_LIVE_MODEL?.trim() || "gemini-3.8-live";
+
   try {
     const body = (await req.json().catch(() => ({}))) as TokenRequestBody;
     const client = new GoogleGenAI({
       apiKey,
-      httpOptions: { apiVersion: "v1beta" },
+      httpOptions: { apiVersion: "v1alpha" },
     });
 
     const expireTime = new Date(Date.now() + 30 * 60 * 1000).toISOString();
@@ -32,10 +34,12 @@ export async function POST(req: Request) {
         expireTime,
         newSessionExpireTime,
         liveConnectConstraints: {
-          model: "gemini-3.8-live",
+          model,
           config: {
             sessionResumption: {},
             responseModalities: [Modality.AUDIO],
+            inputAudioTranscription: {},
+            outputAudioTranscription: {},
             systemInstruction: {
               parts: [
                 {
@@ -51,17 +55,25 @@ export async function POST(req: Request) {
       },
     });
 
+    if (!token.name) {
+      console.error("Gemini returned no ephemeral token name.");
+      return Response.json(
+        { error: "Gemini couldn't authorize voice chat." },
+        { status: 502 }
+      );
+    }
+
     return Response.json({
       demoFallback: false,
       token: token.name,
-      model: "gemini-3.8-live",
+      model,
       expiresAt: expireTime,
     });
   } catch (err) {
     console.error("NEXA /api/live-token error:", err);
     return Response.json(
       { error: "Unable to provision Live API ephemeral token." },
-      { status: 500 }
+      { status: 502 }
     );
   }
 }
